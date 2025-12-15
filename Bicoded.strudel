@@ -1,0 +1,8 @@
+setcpm(138)
+
+$: s("bd - - -").bank("RolandTR808").struct("x*4").shape(0.6).lpf(slider(500, 0, 500,1)).gain(slider(0.6,0,3,0.1))._scope()._pianoroll()
+$: s("hh - hh -").bank("RolandTR808").struct("x*4").lpf(slider(5732, 120, 10000,1)).gain(slider(0.4,0,3,0.1))._scope()._pianoroll()
+$: note(`
+  [- f2 f2 f2],
+  [- f3 a3 b3]
+`).scale("F:minor").s("wt_digital:5").struct("x*4").lpf(slider(120, 0, 120,1)).decay(0.1).gain(slider(0.6,0,3,0.1))._scope()._pianoroll()

@@ -1,0 +1,47 @@
+-- 1. Setup Tempo (138 BPM)
+setcps (138/60/4)
+
+-- 2. Define the "Break" pattern
+-- (True for 12 cycles, False for 4 cycles, True for the rest)
+-- This replaces the long <1 1 1... - - - -> sequence
+let break = mask "<t!12 f!4 t!16>"
+
+-- 3. The Code
+d1 -- $ki (Kick)
+  $ break
+  $ struct "x"
+  $ s "bd"
+  # shape 0.6
+  # lpf 500
+  # gain 1.2 -- Adjusted slider value
+  # ply 1
+
+d2 -- $hh (Hi-Hats)
+  $ break
+  $ struct "x x" -- "hh hh"
+  $ s "hh"
+  # shape 0.6
+  # lpf 5732
+  # gain 1.0
+  # ply 2
+
+d3 -- $base (Bass)
+  $ break
+  -- Tidal uses ~ for rests, Strudel used -
+  $ note "[~ f2 f2 f2, ~ f3 a3 b3]"
+  # s "supersaw" -- Approximation of wt_digital
+  # lpf 120
+  # decay 0.1
+  # gain 1.2
+  # ply 4
+
+d4 -- $plug (Pluck/Lead)
+  $ break
+  $ note "[a4 b4 c5 f5, a5 b5 c6 f6, a6 b6 c7 f7]"
+  # s "superhex" -- Good synth for chords
+  # delay 0.5
+  # delaytime (3/10) -- Approximating the delay
+  # attack 2
+  # decay 0.1
+  # gain 1.0
+  # ply 4
